@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una pregunta importante...</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital@0;1&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --blush: #F9D5E5;
+            --rose: #E8A0B4;
+            --deep-rose: #C4687A;
+            --lavender: #E8D5F5;
+            --soft-purple: #C9A8E0;
+            --mint: #C7F2E8;
+            --peach: #FFE5CC;
+            --cream: #FFF8F2;
+            --gold: #D4A843;
+            --dark: #3D2B35;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #FFF0F5 0%, #F5EAFF 40%, #E8FFF9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* FLOATING PETALS */
+        .petal {
+            position: fixed;
+            pointer-events: none;
+            font-size: 18px;
+            animation: floatPetal linear infinite;
+            opacity: 0.6;
+            z-index: 0;
+        }
+
+        @keyframes floatPetal {
+            0% {
+                transform: translateY(-60px) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            90% {
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* MAIN CARD */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 248, 242, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(228, 180, 200, 0.5);
+            border-radius: 32px;
+            padding: 56px 64px;
+            max-width: 560px;
+            width: 90%;
+            text-align: center;
+            box-shadow:
+                0 8px 60px rgba(196, 104, 122, 0.12),
+                0 2px 20px rgba(201, 168, 224, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            animation: cardEntrance 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.92);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card-deco {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .deco-line {
+            height: 1px;
+            width: 60px;
+            background: linear-gradient(to right, transparent, var(--rose));
+        }
+
+        .deco-line.right {
+            background: linear-gradient(to left, transparent, var(--rose));
+        }
+
+        .deco-icon {
+            font-size: 22px;
+            animation: heartbeat 1.8s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            14% {
+                transform: scale(1.25);
+            }
+
+            28% {
+                transform: scale(1);
+            }
+
+            42% {
+                transform: scale(1.15);
+            }
+
+            56% {
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            font-weight: 600;
+            color: var(--dark);
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 19px;
+            font-style: italic;
+            color: #7A5060;
+            line-height: 1.6;
+            margin-bottom: 44px;
+        }
+
+        .subtitle span {
+            color: var(--deep-rose);
+        }
+
+        /* BUTTONS */
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, var(--deep-rose), #B05570);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 16px 44px;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 30px rgba(196, 104, 122, 0.4);
+            position: relative;
+            z-index: 20;
+            animation: pulse 2s ease-in-out infinite;
+            white-space: nowrap;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(196, 104, 122, 0.55);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 6px 30px rgba(196, 104, 122, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 6px 50px rgba(196, 104, 122, 0.7);
+            }
+        }
+
+        .btn-no {
+            background: rgba(232, 213, 245, 0.6);
+            color: var(--soft-purple);
+            border: 1px solid rgba(201, 168, 224, 0.5);
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            position: relative;
+            z-index: 20;
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-no:hover {
+            background: rgba(232, 213, 245, 0.8);
+        }
+
+        .tooltip {
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(61, 43, 53, 0.85);
+            color: var(--blush);
+            font-style: italic;
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .tooltip.show {
+            opacity: 1;
+        }
+
+        /* YES FULLSCREEN MODE */
+        .btn-yes.fullscreen {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            border-radius: 0 !important;
+            font-size: clamp(32px, 6vw, 72px) !important;
+            padding: 0 !important;
+            z-index: 9999 !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulseIntense 0.8s ease-in-out infinite !important;
+        }
+
+        @keyframes pulseIntense {
+
+            0%,
+            100% {
+                background: linear-gradient(135deg, var(--deep-rose), #B05570);
+            }
+
+            50% {
+                background: linear-gradient(135deg, #E07090, var(--deep-rose));
+            }
+        }
+
+        /* ======= OVERLAY / CONTRATO ======= */
+        #overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(61, 43, 53, 0.55);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.5s ease both;
+        }
+
+        #overlay.show {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .contract {
+            background: #FEFAF4;
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            max-width: 580px;
+            width: 92%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 52px 56px;
+            position: relative;
+            animation: contractIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+            box-shadow:
+                0 30px 80px rgba(61, 43, 53, 0.3),
+                inset 0 0 60px rgba(212, 168, 67, 0.04);
+        }
+
+        @keyframes contractIn {
+            from {
+                opacity: 0;
+                transform: scale(0.7) rotate(-3deg);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        /* Ornate border inside */
+        .contract::before {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(212, 168, 67, 0.35);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        .contract-ornament {
+            text-align: center;
+            color: var(--gold);
+            font-size: 22px;
+            letter-spacing: 12px;
+            margin-bottom: 8px;
+        }
+
+        .contract h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 600;
+            text-align: center;
+            color: var(--dark);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .contract-sub {
+            text-align: center;
+            font-style: italic;
+            color: var(--gold);
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+        }
+
+        .contract hr {
+            border: none;
+            border-top: 1px solid rgba(212, 168, 67, 0.4);
+            margin: 20px 0;
+        }
+
+        .contract-intro {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #5A4040;
+            text-align: justify;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .contract-article {
+            margin-bottom: 16px;
+        }
+
+        .article-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--deep-rose);
+            margin-bottom: 4px;
+        }
+
+        .article-body {
+            font-size: 15px;
+            line-height: 1.75;
+            color: #5A4040;
+            padding-left: 16px;
+            border-left: 2px solid rgba(212, 168, 67, 0.3);
+        }
+
+        .signatures {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(212, 168, 67, 0.35);
+        }
+
+        .sig-block {
+            text-align: center;
+        }
+
+        .sig-line {
+            font-family: 'EB Garamond', serif;
+            font-size: 22px;
+            font-style: italic;
+            color: var(--dark);
+            border-bottom: 1px solid #C4A080;
+            padding-bottom: 6px;
+            margin-bottom: 6px;
+            min-height: 36px;
+        }
+
+        .sig-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #9A7870;
+        }
+
+        .wax-seal {
+            text-align: center;
+            margin: 28px 0 8px;
+        }
+
+        .seal-circle {
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #E8506A, #A02040);
+            box-shadow: 0 4px 20px rgba(160, 32, 64, 0.5), inset 0 -2px 6px rgba(0, 0, 0, 0.2);
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 8px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+            line-height: 1.4;
+            text-align: center;
+            animation: sealWobble 3s ease-in-out infinite;
+        }
+
+        .seal-circle .seal-icon {
+            font-size: 20px;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+
+        @keyframes sealWobble {
+
+            0%,
+            100% {
+                transform: rotate(-3deg);
+            }
+
+            50% {
+                transform: rotate(3deg);
+            }
+        }
+
+        .btn-accept {
+            display: block;
+            width: 100%;
+            margin-top: 28px;
+            background: linear-gradient(135deg, var(--deep-rose), #9E3550);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 16px 32px;
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 24px rgba(196, 104, 122, 0.4);
+        }
+
+        .btn-accept:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 32px rgba(196, 104, 122, 0.55);
+        }
+
+        /* CONFETTI */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -20px;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 999;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* SUCCESS message */
+        #successMsg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #FFF0F5, #F5EAFF);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 32px;
+        }
+
+        #successMsg.show {
+            display: flex;
+        }
+
+        #successMsg h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 6vw, 56px);
+            color: var(--dark);
+            margin-bottom: 16px;
+            animation: cardEntrance 1s ease both;
+        }
+
+        #successMsg p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(18px, 3vw, 24px);
+            font-style: italic;
+            color: #7A5060;
+            animation: cardEntrance 1s 0.3s ease both;
+            opacity: 0;
+            animation-fill-mode: both;
+        }
+
+        .big-hearts {
+            font-size: 64px;
+            animation: heartbeat 1s ease-in-out infinite;
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- FLOATING PETALS — generated by JS -->
+
+    <!-- MAIN CARD -->
+    <div class="card" id="mainCard">
+        <div class="card-deco">
+            <div class="deco-line"></div>
+            <span class="deco-icon">🌹</span>
+            <div class="deco-line right"></div>
+        </div>
+
+        <h1>Una pregunta importante</h1>
+
+        <h2>¿Cenarías conmigo esta noche?</h2>
+
+        <p class="subtitle">
+            La noche es perfecta, el lugar ya está reservado,<br>
+            solo falta <span>tu respuesta</span>...
+        </p>
+
+        <div class="btn-group" id="btnGroup">
+            <button class="btn-yes" id="yesBtn" onclick="sayYes()">
+                Sí, con mucho gusto 🌹
+            </button>
+            <div style="position:relative; display:inline-block;">
+                <button class="btn-no" id="noBtn" onclick="sayNo()">
+                    No, gracias
+                </button>
+                <div class="tooltip" id="tooltip">¿Estás seguro/a...? 🥺</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTRATO OVERLAY -->
+    <div id="overlay">
+        <div class="contract" id="contract">
+            <div class="contract-ornament">✦ ✦ ✦ ✦ ✦</div>
+            <h3>Contrato Matrimonial</h3>
+            <p class="contract-sub">Documento de Carácter Eterno e Irrevocable</p>
+            <hr>
+
+            <p class="contract-intro">
+                Por medio del presente instrumento legal y sentimental, redactado bajo la luz
+                de las estrellas y sellado con la tinta más sincera del corazón, las partes
+                acuerdan solemnemente compartir cenas, sueños, risas y aventuras por el
+                resto de sus días sobre esta tierra tan hermosa.
+            </p>
+
+            <div class="contract-article">
+                <div class="article-title">Artículo I — De la cena</div>
+                <p class="article-body">La cena de esta noche queda confirmada de manera oficial e inaplazable. El menú,
+                    la música y la compañía serán impecables.</p>
+            </div>
+
+            <div class="contract-article">
+                <div class="article-title">Artículo II — De las noches siguientes</div>
+                <p class="article-body">Habrá muchas más cenas. Tardes, mañanas y madrugadas también. Este acuerdo no
+                    contempla fechas de expiración.</p>
+            </div>
+
+            <div class="contract-article">
+                <div class="article-title">Artículo III — De la compañía</div>
+                <p class="article-body">Ambas partes se comprometen a reír juntas, a contarse los sueños, a compartir el
+                    postre y a nunca dejar que el café se enfríe solo.</p>
+            </div>
+
+            <div class="contract-article">
+                <div class="article-title">Artículo IV — Del futuro</div>
+                <p class="article-body">Todo lo que viene después es materia de negociación feliz, pero el primer paso —
+                    esta noche — ya está escrito.</p>
+            </div>
+
+            <div class="wax-seal">
+                <div class="seal-circle">
+                    <span class="seal-icon">💌</span>
+                    <span>SELLADO</span>
+                    <span>CON AMOR</span>
+                </div>
+            </div>
+
+            <div class="signatures">
+                <div class="sig-block">
+                    <div class="sig-line" style="font-family:'EB Garamond',serif; font-style:italic;">Andres Guerra
+                    </div>
+                    <div class="sig-label">Firma del enamorado/a</div>
+                </div>
+                <div class="sig-block">
+                    <div class="sig-line"></div>
+                    <div class="sig-label">Tu firma aquí 🌸</div>
+                </div>
+            </div>
+
+            <button class="btn-accept" onclick="acceptContract()">
+                ¡Acepto con todo mi corazón! 💕
+            </button>
+        </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div id="successMsg">
+        <div class="big-hearts">🌹💕🌹</div>
+        <h2>¡Esta noche va a ser mágica!</h2>
+        <p>Te esperaré con todo listo... solo falta tú. 🥂</p>
+    </div>
+
+    <script>
+        // ---- PETALS ----
+        const symbols = ['🌸', '🌺', '🌹', '💮', '✿', '❀', '🌷', '💐'];
+        for (let i = 0; i < 20; i++) {
+            const el = document.createElement('div');
+            el.className = 'petal';
+            el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.top = '-40px';
+            el.style.fontSize = (14 + Math.random() * 14) + 'px';
+            el.style.animationDuration = (8 + Math.random() * 14) + 's';
+            el.style.animationDelay = (Math.random() * 12) + 's';
+            el.style.opacity = 0.4 + Math.random() * 0.4;
+            document.body.appendChild(el);
+        }
+
+        // ---- NO BUTTON LOGIC ----
+        let noCount = 0;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const tooltip = document.getElementById('tooltip');
+        let yesSizeW = 0, yesSizeH = 0, yesFontExtra = 0;
+
+        const messages = [
+            'No, gracias',
+            '¿De verdad...? 🥺',
+            'Piénsalo mejor...',
+            '¡Última oportunidad!',
+            'Ya no hay escapatoria 😏',
+        ];
+
+        function sayNo() {
+            noCount++;
+
+            // Update NO button text
+            noBtn.textContent = messages[Math.min(noCount, messages.length - 1)];
+
+            // Grow YES button
+            yesSizeW = Math.min(yesSizeW + 28, 96); // vw
+            yesSizeH = Math.min(yesSizeH + 8, 94);  // vh
+            yesFontExtra = Math.min(yesFontExtra + 4, 36);
+
+            if (noCount >= 5) {
+                // YES goes fullscreen
+                yesBtn.classList.add('fullscreen');
+                yesBtn.textContent = '¡Solo puedes decir SÍ! 🌹';
+                noBtn.style.display = 'none';
+            } else {
+                yesBtn.style.width = (160 + yesSizeW * 3) + 'px';
+                yesBtn.style.padding = '16px 44px';
+                yesBtn.style.fontSize = (18 + yesFontExtra) + 'px';
+
+                // Speed up pulse
+                const speed = Math.max(0.5, 2 - noCount * 0.3);
+                yesBtn.style.animationDuration = speed + 's';
+
+                // Move NO button randomly
+                const maxX = window.innerWidth * 0.6;
+                const maxY = window.innerHeight * 0.4;
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = (Math.random() * maxX + window.innerWidth * 0.05) + 'px';
+                noBtn.style.top = (Math.random() * maxY + window.innerHeight * 0.1) + 'px';
+                noBtn.style.zIndex = 100;
+                noBtn.style.fontSize = Math.max(10, 16 - noCount * 2) + 'px';
+                noBtn.style.padding = Math.max(4, 14 - noCount * 2) + 'px ' + Math.max(8, 24 - noCount * 3) + 'px';
+            }
+
+            // Show tooltip after 3 clicks
+            if (noCount >= 3) {
+                tooltip.classList.add('show');
+            }
+        }
+
+        // ---- YES ----
+        function sayYes() {
+            launchConfetti();
+            setTimeout(() => {
+                document.getElementById('overlay').classList.add('show');
+            }, 600);
+        }
+
+        // ---- CONFETTI ----
+        const confettiColors = ['#F9D5E5', '#E8D5F5', '#C7F2E8', '#FFE5CC', '#E8A0B4', '#C9A8E0', '#D4A843', '#F4A8BE'];
+
+        function launchConfetti() {
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.className = 'confetti-piece';
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                    el.style.width = (6 + Math.random() * 10) + 'px';
+                    el.style.height = (6 + Math.random() * 10) + 'px';
+                    el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                    el.style.animationDuration = (2 + Math.random() * 3) + 's';
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 5000);
+                }, i * 30);
+            }
+        }
+
+        // ---- ACCEPT CONTRACT ----
+        function acceptContract() {
+            document.getElementById('overlay').classList.remove('show');
+            launchConfetti();
+            setTimeout(() => {
+                document.getElementById('successMsg').classList.add('show');
+                launchConfetti();
+            }, 400);
+        }
+    </script>
+</body>
+
+</html>
